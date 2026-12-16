@@ -155,13 +155,14 @@
   var journeySteps = document.querySelectorAll('.journey-step');
   var hudStep = document.getElementById('journey-hud-step');
   var hudDesc = document.getElementById('journey-hud-desc');
+  var routeFill = document.getElementById('journey-route-fill');
 
   var journeyCopy = [
-    { step: 'Step 01 · Booking', desc: 'Call or WhatsApp with your location and items.' },
-    { step: 'Step 02 · Doorstep Visit', desc: 'Representative visits after confirming appointment.' },
-    { step: 'Step 03 · Evaluation', desc: 'Review weight, purity and applicable rate.' },
-    { step: 'Step 04 · Offer Review', desc: 'Understand the valuation and decide freely.' },
-    { step: 'Step 05 · Documentation', desc: 'Agreed payment process & transaction record.' }
+    { step: 'Step 01 · Booking', desc: 'Call or WhatsApp with your location and items.', fill: '20%' },
+    { step: 'Step 02 · Doorstep Visit', desc: 'Representative visits after confirming appointment.', fill: '40%' },
+    { step: 'Step 03 · Evaluation', desc: 'Review weight, purity and applicable rate.', fill: '60%' },
+    { step: 'Step 04 · Offer Review', desc: 'Understand the valuation and decide freely.', fill: '80%' },
+    { step: 'Step 05 · Documentation', desc: 'Agreed payment process & transaction record.', fill: '100%' }
   ];
 
   function setJourneyStep(index) {
@@ -172,6 +173,7 @@
     if (journeyCopy[index]) {
       if (hudStep) hudStep.textContent = journeyCopy[index].step;
       if (hudDesc) hudDesc.textContent = journeyCopy[index].desc;
+      if (routeFill) routeFill.style.width = journeyCopy[index].fill;
     }
   }
 
@@ -285,7 +287,7 @@
         clearProps: 'transform,opacity'
       });
 
-      // Scroll-driven Hero Zoom & Golden Light Sweep
+      // Scroll-driven Hero Photo Zoom & Golden Light Sweep
       if (heroSection) {
         gsap.to('.hero-light-sweep', {
           x: '110%',
@@ -300,21 +302,36 @@
             }
           }
         });
-      }
 
-      // Section 2: Broken Gold Chain Assembly on Scroll + Story Cards
-      var valueSec = document.getElementById('value-story');
-      if (valueSec) {
-        window.ScrollTrigger.create({
-          trigger: valueSec,
-          start: 'top 78%',
-          end: 'bottom 45%',
-          scrub: 0.7,
-          onUpdate: function (self) {
-            window.SRG_STATE.chainProgress = self.progress;
+        gsap.to('.hero-photo', {
+          scale: 1.12,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroSection,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.8
           }
         });
+      }
 
+      // Desktop 3D subtle tilt on Hero Showcase Frame
+      var heroFrame = document.querySelector('.hero-3d-wrap');
+      if (heroFrame && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        heroFrame.addEventListener('pointermove', function (e) {
+          var r = heroFrame.getBoundingClientRect();
+          var rx = -(((e.clientY - r.top) / r.height) - 0.5) * 6;
+          var ry = (((e.clientX - r.left) / r.width) - 0.5) * 6;
+          heroFrame.style.transform = 'perspective(1000px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+        });
+        heroFrame.addEventListener('pointerleave', function () {
+          heroFrame.style.transform = '';
+        });
+      }
+
+      // Section 2: Story Cards Entrance
+      var valueSec = document.getElementById('value-story');
+      if (valueSec) {
         gsap.from('.story-card', {
           y: 26,
           opacity: 0,

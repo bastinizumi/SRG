@@ -636,12 +636,37 @@ section {
   margin: 0;
 }
 
-/* 3D Hero Stage Container */
+/* Hero Photorealistic 3D Showcase Frame */
 .hero-3d-wrap {
   position: relative;
-  min-height: 480px;
-  display: grid;
-  place-items: center;
+  min-height: 460px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid rgba(240, 213, 139, 0.28);
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  background: var(--dark-green);
+  transform-style: preserve-3d;
+  transition: transform 0.35s var(--ease);
+}
+
+.hero-photo {
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.hero-photo-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, transparent 45%, rgba(16, 24, 16, 0.72) 100%),
+    linear-gradient(180deg, rgba(16, 24, 16, 0.15) 0%, transparent 35%, rgba(16, 24, 16, 0.78) 100%);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .three-viewport {
@@ -651,8 +676,10 @@ section {
 }
 
 .hero-3d-viewport {
-  height: 480px;
-  border-radius: var(--radius-xl);
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
 }
 
 .three-fallback {
@@ -669,10 +696,10 @@ section {
 }
 
 .fallback-ring-art {
-  width: 220px;
-  height: 220px;
+  width: 180px;
+  height: 180px;
   border-radius: 50%;
-  border: 20px solid transparent;
+  border: 18px solid transparent;
   background:
     linear-gradient(#12251b, #12251b) padding-box,
     linear-gradient(135deg, var(--soft-gold), var(--gold), #8B651D, var(--soft-gold)) border-box;
@@ -748,6 +775,47 @@ section {
   box-shadow: var(--shadow-md);
   overflow: hidden;
   position: relative;
+}
+
+.showcase-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s var(--ease);
+}
+
+.studio-3d-frame:hover .showcase-photo,
+.journey-3d-frame:hover .showcase-photo {
+  transform: scale(1.04);
+}
+
+.frame-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 24, 16, 0.25) 0%, transparent 45%, rgba(16, 24, 16, 0.65) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.journey-route-line {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 84px;
+  height: 3px;
+  background: rgba(255, 254, 250, 0.22);
+  border-radius: 999px;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.journey-route-fill {
+  height: 100%;
+  width: 20%;
+  background: linear-gradient(90deg, var(--gold), var(--soft-gold));
+  box-shadow: 0 0 12px rgba(240, 213, 139, 0.8);
+  transition: width 0.55s var(--ease);
 }
 
 .studio-3d-frame .frame-label {
@@ -1117,8 +1185,8 @@ section {
 
 .catalog-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
 }
 
 .product-card {
@@ -1137,11 +1205,9 @@ section {
 }
 
 .product-media {
-  height: 200px;
+  height: 220px;
   background: radial-gradient(circle at 50% 45%, #1E4431 0%, var(--dark-green) 90%);
   position: relative;
-  display: grid;
-  place-items: center;
   overflow: hidden;
 }
 
@@ -1149,24 +1215,50 @@ section {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 40%, rgba(240, 213, 139, 0.25), transparent 65%);
+  background: radial-gradient(circle at 50% 40%, rgba(240, 213, 139, 0.22), transparent 65%);
   opacity: 0;
   transition: opacity 0.4s var(--ease);
+  pointer-events: none;
 }
 
 .product-card:hover .product-media::after {
   opacity: 1;
 }
 
-.product-visual {
-  width: 120px;
-  height: 120px;
-  transition: transform 0.55s var(--ease);
-  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.55));
+.product-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease);
 }
 
-.product-card:hover .product-visual {
-  transform: scale(1.09);
+.product-card:hover .product-photo {
+  transform: scale(1.07);
+}
+
+.product-media-editorial {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 22px;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(240, 213, 139, 0.22), transparent 55%),
+    linear-gradient(155deg, #1F3C2F 0%, #101810 100%);
+  color: var(--pure-white);
+}
+
+.product-media-editorial strong {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--soft-gold);
+}
+
+.product-media-editorial span {
+  font-size: 12.5px;
+  color: #D2DDD2;
+  margin-top: 6px;
 }
 
 .product-tag {
@@ -1709,7 +1801,7 @@ section {
     padding: 108px 0 72px;
   }
   .hero-3d-wrap,
-  .hero-3d-viewport {
+  .hero-photo {
     min-height: 360px;
     height: 360px;
   }
@@ -1756,9 +1848,9 @@ section {
     text-align: center;
   }
   .hero-3d-wrap,
-  .hero-3d-viewport {
-    min-height: 290px;
-    height: 290px;
+  .hero-photo {
+    min-height: 270px;
+    height: 270px;
   }
   .studio-3d-frame,
   .journey-3d-frame {
