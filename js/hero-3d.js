@@ -65,10 +65,10 @@
       pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
 
       var hParticles = new THREE.Points(pGeo, new THREE.PointsMaterial({
-        color: 0xf0d58b,
+        color: 0xf7d560,
         size: 0.055,
         transparent: true,
-        opacity: 0.78,
+        opacity: 0.80,
         blending: THREE.AdditiveBlending
       }));
       hScene.add(hParticles);
@@ -96,11 +96,11 @@
       var fCam = new THREE.PerspectiveCamera(36, 1, 0.1, 30);
       fCam.position.set(0, 0, 5.2);
 
-      fScene.add(new THREE.HemisphereLight(0xfff6dc, 0x0f2218, 1.35));
-      var key = new THREE.DirectionalLight(0xffe8aa, 2.8);
+      fScene.add(new THREE.HemisphereLight(0xfff6dc, 0x04184f, 1.38));
+      var key = new THREE.DirectionalLight(0xffe9a6, 2.8);
       key.position.set(4, 6, 5);
       fScene.add(key);
-      var fill = new THREE.DirectionalLight(0xd9f0e3, 1.3);
+      var fill = new THREE.DirectionalLight(0xd2e1ff, 1.35);
       fill.position.set(-5, 2, 4);
       fScene.add(fill);
       var movingSpec = new THREE.PointLight(0xfff0be, 3.2, 16);
@@ -108,15 +108,15 @@
       fScene.add(movingSpec);
 
       var goldPolished = new THREE.MeshStandardMaterial({
-        color: 0xe6be63,
+        color: 0xf2c249,
         metalness: 0.96,
         roughness: 0.14
       });
 
       var goldBrushed = new THREE.MeshStandardMaterial({
-        color: 0xc99c3c,
+        color: 0xd9a226,
         metalness: 0.90,
-        roughness: 0.30
+        roughness: 0.28
       });
 
       var ctaGroup = new THREE.Group();
