@@ -31,7 +31,7 @@
     }
 
     var isMobile = window.innerWidth < 640;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2));
     renderer.setScissorTest(true);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.24;
@@ -139,10 +139,16 @@
       });
     }
 
+    var lastW = 0;
+    var lastH = 0;
     function resizeCanvas() {
       var w = window.innerWidth;
       var h = window.innerHeight;
-      if (canvas.width !== w || canvas.height !== h) {
+      if (lastW !== w || lastH !== h) {
+        lastW = w;
+        lastH = h;
+        var mobile = w < 640;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 2));
         renderer.setSize(w, h, false);
       }
     }
@@ -150,15 +156,76 @@
     window.addEventListener('resize', resizeCanvas, { passive: true });
 
     var clock = new THREE.Clock();
-    function renderLoop() {
-      requestAnimationFrame(renderLoop);
-      var t = clock.getElapsedTime();
-      var viewW = window.innerWidth;
-      var viewH = window.innerHeight;
+    var rafId = null;
+    var visibleCount = 'IntersectionObserver' in window ? 0 : views.length;
 
+    function shouldRender() {
+      return !document.hidden && visibleCount > 0;
+    }
+
+    function clearCanvas() {
       renderer.setScissorTest(false);
       renderer.clear();
       renderer.setScissorTest(true);
+    }
+
+    function startLoop() {
+      if (rafId === null && shouldRender()) {
+        clock.getDelta();
+        rafId = requestAnimationFrame(renderLoop);
+      }
+    }
+
+    function stopLoop() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      var visibleSet = new Set();
+      var viewObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              visibleSet.add(entry.target);
+            } else {
+              visibleSet.delete(entry.target);
+            }
+          });
+          visibleCount = visibleSet.size;
+          if (shouldRender()) {
+            startLoop();
+          } else {
+            stopLoop();
+            clearCanvas();
+          }
+        },
+        { rootMargin: '120px 0px' }
+      );
+      views.forEach(function (v) {
+        viewObserver.observe(v.el);
+      });
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (shouldRender()) {
+        startLoop();
+      } else {
+        stopLoop();
+      }
+    });
+
+    function renderLoop() {
+      rafId = null;
+      if (!shouldRender()) return;
+
+      var t = clock.getElapsedTime();
+      var viewH = window.innerHeight;
+      var renderedAny = false;
+
+      clearCanvas();
 
       for (var i = 0; i < views.length; i++) {
         var view = views[i];
@@ -167,13 +234,17 @@
           continue;
         }
 
+        renderedAny = true;
         var width = rect.width;
         var height = rect.height;
         var left = rect.left;
         var bottom = viewH - rect.bottom;
+        var aspect = width / height;
 
-        view.camera.aspect = width / height;
-        view.camera.updateProjectionMatrix();
+        if (Math.abs(view.camera.aspect - aspect) > 0.001) {
+          view.camera.aspect = aspect;
+          view.camera.updateProjectionMatrix();
+        }
 
         renderer.setViewport(left, bottom, width, height);
         renderer.setScissor(left, bottom, width, height);
@@ -181,8 +252,12 @@
         view.update(t);
         renderer.render(view.scene, view.camera);
       }
+
+      if (shouldRender() && (renderedAny || visibleCount > 0)) {
+        rafId = requestAnimationFrame(renderLoop);
+      }
     }
-    renderLoop();
+    startLoop();
   }
 
   if (document.readyState === 'complete') {

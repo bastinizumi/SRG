@@ -15,16 +15,24 @@
      ========================================================= */
   var header = document.querySelector('.site-header');
   var heroSection = document.getElementById('home');
+  var heroThreshold = 240;
+
+  function measureHeaderThreshold() {
+    heroThreshold = heroSection ? Math.max(120, heroSection.offsetHeight - 100) : 240;
+  }
 
   function updateHeaderTone() {
     if (!header) return;
-    var threshold = heroSection ? Math.max(120, heroSection.offsetHeight - 100) : 240;
-    header.classList.toggle('is-light', window.scrollY > threshold);
+    header.classList.toggle('is-light', window.scrollY > heroThreshold);
   }
 
+  measureHeaderThreshold();
   updateHeaderTone();
   window.addEventListener('scroll', updateHeaderTone, { passive: true });
-  window.addEventListener('resize', updateHeaderTone, { passive: true });
+  window.addEventListener('resize', function () {
+    measureHeaderThreshold();
+    updateHeaderTone();
+  }, { passive: true });
 
   var navLinks = document.querySelectorAll('.nav-links a[href^="#"], .drawer-links a[href^="#"]');
   var trackedSections = [];
@@ -62,6 +70,7 @@
     drawer.classList.add('is-open');
     drawer.setAttribute('aria-hidden', 'false');
     if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+    document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
   }
 
@@ -70,6 +79,7 @@
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden', 'true');
     if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+    document.documentElement.style.overflow = '';
     document.body.style.overflow = '';
   }
 
@@ -214,8 +224,18 @@
       var slot = (bookingForm.elements['slot'].value || '').trim();
       var notes = (bookingForm.elements['notes'].value || '').trim();
 
+      var phoneDigits = phone.replace(/\D/g, '');
+      var validPhone = phoneDigits.length >= 10;
+      var errorMsg = '';
+      if (!name || !phone || !location) {
+        errorMsg = 'Please enter your name, mobile number, and town/locality in Tiruppur.';
+      } else if (!validPhone) {
+        errorMsg = 'Please enter a valid 10-digit mobile number.';
+      }
+
       return {
-        valid: Boolean(name && phone && location),
+        valid: Boolean(name && validPhone && location),
+        error: errorMsg,
         text: [
           'Hi Smart Rate Gold,',
           'I would like to request a doorstep valuation appointment.',
@@ -239,7 +259,7 @@
       e.preventDefault();
       var result = buildMessage();
       if (!result.valid) {
-        showStatus('Please enter your name, mobile number, and town/locality in Tiruppur.', true);
+        showStatus(result.error, true);
         return;
       }
       var waUrl = 'https://wa.me/918056545500?text=' + encodeURIComponent(result.text);
@@ -251,7 +271,7 @@
       copyBtn.addEventListener('click', function () {
         var result = buildMessage();
         if (!result.valid) {
-          showStatus('Please fill in your name, mobile number, and town/locality first.', true);
+          showStatus(result.error || 'Please fill in your name, mobile number, and town/locality first.', true);
           return;
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -366,15 +386,24 @@
         gsap.from(el, {
           y: 24,
           opacity: 0,
-          duration: 0.75,
+          duration: 0.7,
           ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: el,
-            start: 'top 86%',
+            start: 'top 95%',
             once: true
           }
         });
+      });
+
+      window.ScrollTrigger.refresh();
+      document.querySelectorAll('img[loading="lazy"]').forEach(function (img) {
+        if (!img.complete) {
+          img.addEventListener('load', function () {
+            window.ScrollTrigger.refresh();
+          }, { once: true });
+        }
       });
     } else if ('IntersectionObserver' in window) {
       document.documentElement.classList.add('js-ready');
