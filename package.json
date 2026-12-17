@@ -1,0 +1,14 @@
+{
+  "name": "smart-rate-gold",
+  "version": "1.0.0",
+  "description": "Smart Rate Gold landing website with Node.js live India gold rate proxy",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/gold-rate.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "UNLICENSED"
+}

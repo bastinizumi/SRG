@@ -6,6 +6,7 @@
   <meta name="description" content="Smart Rate Gold — Old Gold Buyers &amp; Old Silver Buyers in Tiruppur District. Convenient doorstep gold valuation, broken gold evaluation, and transparent weight &amp; purity assessment before you decide.">
   <meta name="keywords" content="Old Gold Buyers in Tiruppur, Old Silver Buyers in Tiruppur, Doorstep Gold Valuation, Broken Gold Buyers, Gold and Silver Valuation, Smart Rate Gold">
   <meta name="theme-color" content="#021852">
+  <meta name="srg-api-url" content="">
   <link rel="icon" type="image/png" href="images/favicon.png">
 
   <!-- Open Graph Metadata -->
@@ -30,6 +31,12 @@
     "name": "Smart Rate Gold",
     "description": "Doorstep old gold and silver valuation appointments across confirmed Tiruppur district service areas.",
     "telephone": "+91-80565-45500",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Karattangadu, Tiruppur",
+      "addressRegion": "Tamil Nadu",
+      "addressCountry": "IN"
+    },
     "areaServed": {
       "@type": "AdministrativeArea",
       "name": "Tiruppur District, Tamil Nadu, India"
@@ -53,6 +60,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
+        <a href="#gold-rates">Today's Rates</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#what-we-buy">What We Buy</a>
         <a href="#why-us">Why Choose Us</a>
@@ -86,6 +94,7 @@
       </div>
       <nav class="drawer-links" aria-label="Mobile menu links">
         <a class="active" href="#home">Home</a>
+        <a href="#gold-rates">Today's Gold Rates</a>
         <a href="#value-story">Unused Gold</a>
         <a href="#valuation-experience">Valuation Process</a>
         <a href="#how-it-works">How It Works</a>
@@ -159,6 +168,108 @@
       <div class="scroll-cue" aria-hidden="true">
         <span>Scroll</span>
         <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 1B: TODAY'S LIVE GOLD RATES (TIRUPPUR, TAMIL NADU)
+         ========================================================= -->
+    <section class="gold-rates-section section-solid" id="gold-rates">
+      <div class="wrap">
+        <div class="rates-shell reveal-item">
+          <div class="rates-topbar">
+            <div>
+              <div class="eyebrow">Karattangadu · Tiruppur, Tamil Nadu</div>
+              <h2>Today's Gold Rates</h2>
+              <p class="rates-date" id="gold-rate-date">Loading date...</p>
+            </div>
+
+            <div class="rates-controls">
+              <div class="rate-status-pill is-offline" id="gold-rate-badge" role="status" aria-live="polite">
+                <span class="rate-status-dot" aria-hidden="true"></span>
+                <span id="gold-rate-badge-text">CHECKING...</span>
+              </div>
+              <button class="btn btn-outline-dark btn-refresh" id="gold-rate-refresh" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                Refresh
+              </button>
+            </div>
+          </div>
+
+          <div class="rates-cards-grid">
+            <article class="rate-summary-card is-featured">
+              <div class="rate-card-top">
+                <span class="rate-karat-label">22 Karat (916)</span>
+                <span class="rate-popular-tag">Highlighted</span>
+              </div>
+              <div class="rate-price-value" id="rate-22k-gram">₹ —</div>
+              <span class="rate-per-unit">Per Gram · Tamil Nadu / INR</span>
+            </article>
+
+            <article class="rate-summary-card">
+              <div class="rate-card-top">
+                <span class="rate-karat-label">24 Karat (99.9%)</span>
+              </div>
+              <div class="rate-price-value" id="rate-24k-gram">₹ —</div>
+              <span class="rate-per-unit">Per Gram · Pure Gold Benchmark</span>
+            </article>
+
+            <article class="rate-summary-card">
+              <div class="rate-card-top">
+                <span class="rate-karat-label">18 Karat (75%)</span>
+              </div>
+              <div class="rate-price-value" id="rate-18k-gram">₹ —</div>
+              <span class="rate-per-unit">Per Gram · Standard 18K Gold</span>
+            </article>
+          </div>
+
+          <div class="rate-table-wrap">
+            <table class="rate-table" aria-label="Today's Gold Rates by weight and purity in Tiruppur">
+              <thead>
+                <tr>
+                  <th scope="col">Weight</th>
+                  <th scope="col" class="col-22k">22 Karat (916)</th>
+                  <th scope="col">24 Karat (99.9%)</th>
+                  <th scope="col">18 Karat (75%)</th>
+                </tr>
+              </thead>
+              <tbody id="gold-rate-tbody">
+                <tr><td class="col-weight">1 Gram</td><td class="col-22k">₹ —</td><td>₹ —</td><td>₹ —</td></tr>
+                <tr><td class="col-weight">2 Grams</td><td class="col-22k">₹ —</td><td>₹ —</td><td>₹ —</td></tr>
+                <tr><td class="col-weight">4 Grams</td><td class="col-22k">₹ —</td><td>₹ —</td><td>₹ —</td></tr>
+                <tr class="is-sovereign"><td class="col-weight">8 Grams (1 Sovereign)</td><td class="col-22k">₹ —</td><td>₹ —</td><td>₹ —</td></tr>
+                <tr><td class="col-weight">10 Grams</td><td class="col-22k">₹ —</td><td>₹ —</td><td>₹ —</td></tr>
+                <tr><td class="col-weight">100 Grams</td><td class="col-22k">₹ —</td><td>₹ —</td><td>₹ —</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="rate-notice" id="gold-rate-notice" hidden>
+            <span id="gold-rate-notice-text"></span>
+            <a class="btn btn-gold btn-sm" href="tel:+918056545500">Call +91 80565 45500</a>
+          </div>
+
+          <div class="rates-meta-bar">
+            <div class="rates-meta-item">
+              <strong>Location</strong>
+              <span>Karattangadu, Tiruppur, Tamil Nadu</span>
+            </div>
+            <div class="rates-meta-item">
+              <strong>API Provider</strong>
+              <span id="gold-rate-provider">Checking backend...</span>
+            </div>
+            <div class="rates-meta-item">
+              <strong>Last Updated</strong>
+              <span id="gold-rate-updated">—</span>
+            </div>
+            <div class="rates-meta-item">
+              <strong>Auto Refresh</strong>
+              <span>Every 5 minutes</span>
+            </div>
+          </div>
+
+          <p class="rates-disclaimer">Live reference rates reflect international/India bullion market data supplied by the configured provider. Final doorstep buying offers depend on assessed purity, net weight, and applicable deductions.</p>
+        </div>
       </div>
     </section>
 
@@ -818,6 +929,7 @@
         <div>
           <div class="footer-title">Navigation</div>
           <div class="footer-links">
+            <a href="#gold-rates">Today's Gold Rates</a>
             <a href="#how-it-works">How It Works</a>
             <a href="#what-we-buy">What We Buy</a>
             <a href="#why-us">Why Choose Us</a>
@@ -830,7 +942,7 @@
           <div class="footer-links">
             <a href="tel:+918056545500">+91 80565 45500</a>
             <a href="https://wa.me/918056545500?text=Hi%20Smart%20Rate%20Gold%2C%20I%20have%20an%20appointment%20enquiry." target="_blank" rel="noopener noreferrer">WhatsApp Enquiries</a>
-            <span>Tiruppur District, Tamil Nadu</span>
+            <span>Karattangadu, Tiruppur, Tamil Nadu</span>
           </div>
         </div>
       </div>
@@ -850,6 +962,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="js/hero-3d.js" defer></script>
+  <script src="js/gold-rate.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

@@ -775,6 +775,307 @@ section {
 }
 
 /* =========================================================
+   1B. TODAY'S LIVE GOLD RATES SECTION
+   ========================================================= */
+.gold-rates-section {
+  background: linear-gradient(180deg, var(--ivory) 0%, var(--pure-white) 100%);
+}
+
+.rates-shell {
+  background: var(--pure-white);
+  border: 1px solid var(--line-gold);
+  border-radius: var(--radius-xl);
+  padding: 38px;
+  box-shadow: var(--shadow-md);
+}
+
+.rates-topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.rates-topbar h2 {
+  margin: 10px 0 6px;
+}
+
+.rates-date {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.rates-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rate-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  background: var(--sand);
+  color: var(--charcoal);
+}
+
+.rate-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8B95A5;
+}
+
+.rate-status-pill.is-live {
+  background: #E8F7EE;
+  border-color: #97D8B2;
+  color: #116236;
+}
+
+.rate-status-pill.is-live .rate-status-dot {
+  background: #16A34A;
+  box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.65);
+  animation: pulseLiveDot 2s infinite;
+}
+
+.rate-status-pill.is-stale {
+  background: #FEF7E6;
+  border-color: #F2CF78;
+  color: #8A5B08;
+}
+
+.rate-status-pill.is-stale .rate-status-dot {
+  background: #D97706;
+}
+
+.rate-status-pill.is-offline {
+  background: #F4F5F8;
+  border-color: rgba(13, 22, 48, 0.16);
+  color: var(--muted);
+}
+
+@keyframes pulseLiveDot {
+  0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.65); }
+  70% { box-shadow: 0 0 0 7px rgba(22, 163, 74, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+}
+
+.btn-refresh {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 12.5px;
+}
+
+.btn-refresh.is-loading svg {
+  animation: spinRefresh 0.85s linear infinite;
+}
+
+@keyframes spinRefresh {
+  to { transform: rotate(360deg); }
+}
+
+.rates-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 26px 0;
+}
+
+.rate-summary-card {
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+}
+
+.rate-summary-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-xs);
+}
+
+.rate-summary-card.is-featured {
+  background: linear-gradient(145deg, #0A2568 0%, #021852 100%);
+  color: var(--pure-white);
+  border-color: rgba(247, 213, 96, 0.55);
+  box-shadow: var(--shadow-md);
+}
+
+.rate-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rate-karat-label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+
+.rate-summary-card.is-featured .rate-karat-label {
+  color: var(--soft-gold);
+}
+
+.rate-popular-tag {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--soft-gold), var(--gold));
+  color: var(--dark-green);
+}
+
+.rate-price-value {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--charcoal);
+}
+
+.rate-summary-card.is-featured .rate-price-value {
+  color: var(--soft-gold);
+}
+
+.rate-per-unit {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.rate-summary-card.is-featured .rate-per-unit {
+  color: #CBD6EE;
+}
+
+.rate-table-wrap {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--pure-white);
+}
+
+.rate-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rate-table th,
+.rate-table td {
+  padding: 15px 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-size: 14.5px;
+}
+
+.rate-table thead th {
+  background: var(--dark-green);
+  color: var(--pure-white);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rate-table thead th.col-22k {
+  background: linear-gradient(180deg, #103287, #082369);
+  color: var(--soft-gold);
+}
+
+.rate-table tbody td.col-weight {
+  font-weight: 700;
+  color: var(--charcoal);
+}
+
+.rate-table tbody td.col-22k {
+  font-weight: 800;
+  color: var(--emerald);
+  background: rgba(247, 213, 96, 0.14);
+}
+
+.rate-table tbody tr.is-sovereign {
+  background: rgba(247, 213, 96, 0.07);
+}
+
+.rate-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.rate-table tbody.rate-flash td {
+  animation: rateFlash 0.9s var(--ease);
+}
+
+@keyframes rateFlash {
+  0% { background-color: rgba(247, 213, 96, 0.34); }
+  100% { background-color: transparent; }
+}
+
+.rate-notice {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  background: #FFF9EB;
+  border: 1px solid rgba(221, 164, 40, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  color: var(--charcoal);
+}
+
+.rates-meta-bar {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.rates-meta-item strong {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  margin-bottom: 2px;
+}
+
+.rates-disclaimer {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* =========================================================
    2. VALUE OF UNUSED GOLD (BROKEN CHAIN TRANSFORMATION)
    ========================================================= */
 .value-section {
@@ -1856,6 +2157,10 @@ section {
   .grid-4 {
     grid-template-columns: repeat(2, 1fr);
   }
+  .rates-cards-grid,
+  .rates-meta-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .catalog-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1913,11 +2218,21 @@ section {
     display: none;
   }
   .grid-4,
+  .rates-cards-grid,
+  .rates-meta-bar,
   .catalog-grid,
   .verification-slots,
   .form-grid,
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+  .rates-shell {
+    padding: 22px 18px;
+  }
+  .rate-table th,
+  .rate-table td {
+    padding: 12px 14px;
+    font-size: 13.5px;
   }
   .contact-card,
   .verification-band {
