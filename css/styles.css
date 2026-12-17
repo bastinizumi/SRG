@@ -551,13 +551,19 @@ section {
 .hero-location {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  font-size: 11.5px;
+  gap: 10px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(240, 213, 139, 0.10);
+  border: 1px solid rgba(240, 213, 139, 0.28);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--soft-gold);
-  margin-bottom: 18px;
+  margin-bottom: 20px;
+  max-width: 100%;
 }
 
 .pulse-dot {
@@ -883,25 +889,26 @@ section {
 }
 
 .story-closing-bar {
-  margin-top: 34px;
-  padding: 22px 28px;
+  margin-top: 36px;
+  padding: 26px 32px;
   border-radius: var(--radius-md);
-  background: var(--sand);
-  border: 1px solid var(--line-gold);
+  background: linear-gradient(135deg, var(--emerald) 0%, var(--dark-green) 100%);
+  border: 1px solid rgba(212, 175, 98, 0.42);
+  box-shadow: var(--shadow-md);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
   flex-wrap: wrap;
 }
 
 .story-closing-bar p {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 600;
-  color: var(--emerald);
-  max-width: 720px;
+  color: var(--pure-white);
+  max-width: 680px;
 }
 
 /* =========================================================
@@ -1308,12 +1315,14 @@ section {
 }
 
 .catalog-cta {
-  margin-top: 38px;
+  margin-top: 42px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .catalog-cta-note {
