@@ -108,14 +108,17 @@
 
       var td22 = document.createElement('td');
       td22.className = 'col-22k';
+      td22.setAttribute('data-karat', '22K (916)');
       td22.textContent = formatINR(row.k22);
 
       var td24 = document.createElement('td');
       td24.className = 'col-24k';
+      td24.setAttribute('data-karat', '24K (99.9%)');
       td24.textContent = formatINR(row.k24);
 
       var td18 = document.createElement('td');
       td18.className = 'col-18k';
+      td18.setAttribute('data-karat', '18K (75%)');
       td18.textContent = formatINR(row.k18);
 
       tr.appendChild(tdWeight);
