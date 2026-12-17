@@ -2005,6 +2005,44 @@ section {
   border: 1px solid #EBBAB6;
 }
 
+.map-embed-card {
+  margin-top: 28px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line-gold);
+  background: var(--pure-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.map-embed-head {
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--dark-green);
+  color: var(--pure-white);
+}
+
+.map-embed-head strong {
+  display: block;
+  font-size: 14px;
+  color: var(--soft-gold);
+}
+
+.map-embed-head span {
+  font-size: 13px;
+  color: #D2DCEB;
+}
+
+.map-embed-frame {
+  width: 100%;
+  height: 290px;
+  border: 0;
+  display: block;
+}
+
 /* =========================================================
    10. FINAL CINEMATIC CTA & BRAND GLOW REVEAL
    ========================================================= */
@@ -2423,6 +2461,15 @@ section {
   .contact-card,
   .verification-band {
     padding: 20px 16px;
+  }
+  .map-embed-head {
+    padding: 14px 16px;
+  }
+  .map-embed-head .btn {
+    width: 100%;
+  }
+  .map-embed-frame {
+    height: 220px;
   }
   .mobile-bar {
     display: flex;
