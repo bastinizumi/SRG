@@ -884,15 +884,24 @@ section {
 
 .story-closing-bar {
   margin-top: 34px;
-  padding: 20px 28px;
+  padding: 22px 28px;
   border-radius: var(--radius-md);
   background: var(--sand);
   border: 1px solid var(--line-gold);
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.story-closing-bar p {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 600;
   color: var(--emerald);
+  max-width: 720px;
 }
 
 /* =========================================================
@@ -1842,7 +1851,8 @@ section {
     padding: 96px 0 64px;
   }
   .hero-actions .btn,
-  .final-actions .btn {
+  .final-actions .btn,
+  .story-closing-bar .btn {
     width: 100%;
     white-space: normal;
     text-align: center;
